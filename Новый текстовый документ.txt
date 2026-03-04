@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>⚠️ СИСТЕМНОЕ ПРЕДУПРЕЖДЕНИЕ</title>
+    <style>
+        body {
+            background-color: black;
+            color: red;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            padding: 50px;
+        }
+        .blink {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .progress {
+            width: 80%;
+            height: 30px;
+            border: 2px solid red;
+            margin: 20px auto;
+            position: relative;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: red;
+            width: 0%;
+            animation: progress 5s linear forwards;
+        }
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        button {
+            background-color: red;
+            color: white;
+            font-size: 20px;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="blink">🚨 ВНИМАНИЕ! ОБНАРУЖЕН ТРОЯН! 🚨</h1>
+    
+    <h2>Ваш телефон заражен!</h2>
+    
+    <p>Система безопасности Google обнаружила вредоносное ПО</p>
+    
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
+    
+    <p id="status">Удаление файлов: 0%</p>
+    
+    <p>⚠️ Все ваши данные будут уничтожены через 10 секунд ⚠️</p>
+    
+    <button onclick="showJoke()">НАЖМИТЕ ДЛЯ ОТМЕНЫ</button>
+    
+    <script>
+        let percent = 0;
+        const status = document.getElementById('status');
+        const interval = setInterval(() => {
+            percent += 2;
+            status.textContent = `Удаление файлов: ${percent}%`;
+            if (percent >= 100) {
+                clearInterval(interval);
+                status.textContent = '❌ ФАЙЛЫ УДАЛЕНЫ! ❌';
+            }
+        }, 100);
+        
+        function showJoke() {
+            alert('ХА-ХА! Это просто шутка! Твой телефон в порядке :)');
+            document.body.style.backgroundColor = 'green';
+            document.body.style.color = 'white';
+            document.querySelector('h1').textContent = '👍 ВСЕ ХОРОШО!';
+            clearInterval(interval);
+        }
+    </script>
+</body>
+</html>
